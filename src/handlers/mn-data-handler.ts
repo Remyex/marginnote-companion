@@ -206,6 +206,35 @@ export default class MNDataHandler {
       return null;
     }
   }
+  // TODO OSKAR [modifikuje insertToNote() o wybór kontentu po wklejeniu] (✅)
+  // async insertToNote(
+  //   view?: MarkdownView,
+  //   data?: {
+  //     target: TplCfgTypes | ReturnBody;
+  //     tplName: string;
+  //   },
+  //   callbacks?: Parameters<typeof handleError>[1],
+  //   refSourceToBottom = true,
+  // ): Promise<void> {
+  //   try {
+  //     if (!view) {
+  //       const val = this.activeMDView;
+  //       if (val) view = val;
+  //       else throw new MNDataHandlerErr(ErrType.NoMDView);
+  //     }
+  //     const refCallback = refSourceToBottom
+  //       ? this.refCallback(view)
+  //       : undefined;
+  //
+  //     let body: ReturnBody, templateName: string;
+  //     if (data) {
+  //       const { target, tplName } = data;
+  //       templateName = tplName;
+  //       if (typeof target === "string") {
+  //         body = await this.readFromInput();
+  //         if (body.type !== target) throw new NoTargetDataErr(target);
+  //       } else {
+  //         body = target;
   async insertToNote(
     view?: MarkdownView,
     data?: {
@@ -253,15 +282,60 @@ export default class MNDataHandler {
         default:
           assertNever(body);
       }
+
+      // Speichere die aktuelle Cursorposition vor dem Einfügen
+      const startPos = view.editor.getCursor();
+
       if (view.editor.somethingSelected()) {
         view.editor.replaceSelection(template);
       } else {
         InsertToCursor(template, view.editor);
       }
+
+      // Berechne die Endposition basierend auf dem eingefügten Template
+      const lines = template.split("\n");
+      let endPos;
+      if (lines.length === 1) {
+        endPos = { line: startPos.line, ch: startPos.ch + template.length };
+      } else {
+        endPos = { line: startPos.line + lines.length - 1, ch: lines[lines.length - 1].length };
+      }
+      // Wähle den Bereich vom Start bis zur Endposition aus
+      view.editor.setSelection(startPos, endPos);
     } catch (error) {
       handleError(error, callbacks);
     }
   }
+
+  //       }
+  //     } else {
+  //       body = await this.readFromInput();
+  //       templateName = DEFAULT_TPL_NAME;
+  //     }
+  //     let template: string;
+  //     switch (body.type) {
+  //       case "sel":
+  //         template = this.sel.render(body, templateName);
+  //         break;
+  //       case "note":
+  //         template = await this.note.render(body, templateName, refCallback);
+  //         break;
+  //       case "toc":
+  //         template = this.toc.render(body, templateName);
+  //         break;
+  //       default:
+  //         assertNever(body);
+  //     }
+  //     if (view.editor.somethingSelected()) {
+  //       view.editor.replaceSelection(template);
+  //     } else {
+  //       InsertToCursor(template, view.editor);
+  //     }
+  //   } catch (error) {
+  //     handleError(error, callbacks);
+  //   }
+  // }
+  // end
   async importMeta(
     view: MarkdownView,
     body?: ReturnBody_Note,
