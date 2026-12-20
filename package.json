@@ -41,7 +41,7 @@
     "codemirror": "^5.63.3",
     "cross-env": "^7.0.3",
     "cz-conventional-changelog": "^3.3.0",
-    "esbuild": "^0.22.0",
+    "esbuild": "^0.28.2",
     "esbuild-plugin-less": "^1.1.5",
     "escape-string-regexp": "^5.0.0",
     "eslint": "^8.1.0",
