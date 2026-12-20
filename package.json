@@ -41,7 +41,7 @@
     "codemirror": "^5.63.3",
     "cross-env": "^7.0.3",
     "cz-conventional-changelog": "^3.3.0",
-    "esbuild": "^0.22.0",
+    "esbuild": "^0.28.2",
     "esbuild-plugin-less": "^1.1.5",
     "escape-string-regexp": "^5.0.0",
     "eslint": "^8.1.0",
@@ -57,7 +57,7 @@
     "gray-matter": "^4.0.3",
     "html-escaper": "^3.0.3",
     "html-to-text": "^8.0.0",
-    "i18next": "^21.3.3",
+    "i18next": "^27.2.15",
     "jest": "^27.3.1",
     "json2md": "^1.12.0",
     "lodash-es": "^4.17.21",
@@ -131,6 +131,6 @@
     }
   },
   "dependencies": {
-    "uuid": "^10.0.0"
+    "uuid": "^14.0.3"
   }
 }
